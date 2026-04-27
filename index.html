@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plataforma de Cursos Online</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-dark bg-primary mb-3">
+    <div class="container-fluid">
+      <span class="navbar-brand mb-0 h1">📚 Plataforma de Cursos Online</span>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- ABAS -->
+    <ul class="nav nav-pills flex-wrap mb-3" role="tablist">
+      <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-usuarios">Usuários</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-categorias">Categorias</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-cursos">Cursos</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-modulos">Módulos</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-aulas">Aulas</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-matriculas">Matrículas</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-progresso">Progresso</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-avaliacoes">Avaliações</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-trilhas">Trilhas</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-certificados">Certificados</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-planos">Planos</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-checkout">Checkout</button></li>
+    </ul>
+
+    <div class="tab-content">
+
+      <!-- USUÁRIOS -->
+      <div class="tab-pane fade show active" id="tab-usuarios">
+        <div class="card mb-3">
+          <div class="card-header">Cadastro de Usuário</div>
+          <div class="card-body">
+            <form id="form-usuario" class="row g-2">
+              <div class="col-md-4"><input class="form-control" id="u-nome" placeholder="Nome Completo" required></div>
+              <div class="col-md-3"><input type="email" class="form-control" id="u-email" placeholder="E-mail" required></div>
+              <div class="col-md-3"><input type="password" class="form-control" id="u-senha" placeholder="Senha" required minlength="4"></div>
+              <div class="col-md-2"><button class="btn btn-primary w-100">Cadastrar</button></div>
+            </form>
+          </div>
+        </div>
+        <table class="table table-striped table-bordered">
+          <thead class="table-dark"><tr><th>ID</th><th>Nome</th><th>E-mail</th><th>Cadastro</th><th>Ações</th></tr></thead>
+          <tbody id="tabela-usuarios"></tbody>
+        </table>
+      </div>
+
+      <!-- CATEGORIAS -->
+      <div class="tab-pane fade" id="tab-categorias">
+        <div class="card mb-3">
+          <div class="card-header">Cadastro de Categoria</div>
+          <div class="card-body">
+            <form id="form-categoria" class="row g-2">
+              <div class="col-md-4"><input class="form-control" id="c-nome" placeholder="Nome" required></div>
+              <div class="col-md-6"><input class="form-control" id="c-desc" placeholder="Descrição"></div>
+              <div class="col-md-2"><button class="btn btn-primary w-100">Cadastrar</button></div>
+            </form>
+          </div>
+        </div>
+        <table class="table table-striped table-bordered">
+          <thead class="table-dark"><tr><th>ID</th><th>Nome</th><th>Descrição</th><th>Ações</th></tr></thead>
+          <tbody id="tabela-categorias"></tbody>
+        </table>
+      </div>
+
+      <!-- CURSOS -->
+      <div class="tab-pane fade" id="tab-cursos">
+        <div class="card mb-3">
+          <div class="card-header">Cadastro de Curso</div>
+          <div class="card-body">
+            <form id="form-curso" class="row g-2">
+              <div class="col-md-3"><input class="form-control" id="cu-titulo" placeholder="Título" required></div>
+              <div class="col-md-3"><input class="form-control" id="cu-desc" placeholder="Descrição"></div>
+              <div class="col-md-2"><select class="form-select" id="cu-instrutor" required></select></div>
+              <div class="col-md-2"><select class="form-select" id="cu-categoria" required></select></div>
+              <div class="col-md-2">
+                <select class="form-select" id="cu-nivel">
+                  <option>Iniciante</option><option>Intermediário</option><option>Avançado</option>
+                </select>
+              </div>
+              <div class="col-md-12"><button class="btn btn-primary">Cadastrar Curso</button></div>
+            </form>
+          </div>
+        </div>
+        <div class="mb-2">
+          <label>Filtrar por categoria: </label>
+          <select id="filtro-categoria" class="form-select d-inline-block w-auto"></select>
+        </div>
+        <table class="table table-striped table-bordered">
+          <thead class="table-dark"><tr><th>ID</th><th>Título</th><th>Categoria</th><th>Instrutor</th><th>Nível</th><th>Publicação</th><th>Ações</th></tr></thead>
+          <tbody id="tabela-cursos"></tbody>
+        </table>
+      </div>
+
+      <!-- MÓDULOS -->
+      <div class="tab-pane fade" id="tab-modulos">
+        <div class="card mb-3">
+          <div class="card-header">Cadastro de Módulo</div>
+          <div class="card-body">
+            <form id="form-modulo" class="row g-2">
+              <div class="col-md-4"><select class="form-select" id="m-curso" required></select></div>
+              <div class="col-md-4"><input class="form-control" id="m-titulo" placeholder="Título do Módulo" required></div>
+              <div class="col-md-2"><input type="number" class="form-control" id="m-ordem" placeholder="Ordem" min="1" required></div>
+              <div class="col-md-2"><button class="btn btn-primary w-100">Adicionar</button></div>
+            </form>
+          </div>
+        </div>
+        <table class="table table-striped table-bordered">
+          <thead class="table-dark"><tr><th>ID</th><th>Curso</th><th>Título</th><th>Ordem</th><th>Ações</th></tr></thead>
+          <tbody id="tabela-modulos"></tbody>
+        </table>
+      </div>
+
+      <!-- AULAS -->
+      <div class="tab-pane fade" id="tab-aulas">
+        <div class="card mb-3">
+          <div class="card-header">Cadastro de Aula</div>
+          <div class="card-body">
+            <form id="form-aula" class="row g-2">
+              <div class="col-md-3"><select class="form-select" id="a-modulo" required></select></div>
+              <div class="col-md-3"><input class="form-control" id="a-titulo" placeholder="Título" required></div>
+              <div class="col-md-2">
+                <select class="form-select" id="a-tipo">
+                  <option>Vídeo</option><option>Texto</option><option>Quiz</option>
+                </select>
+              </div>
+              <div class="col-md-2"><input class="form-control" id="a-url" placeholder="URL"></div>
+              <div class="col-md-1"><input type="number" class="form-control" id="a-duracao" placeholder="Min" min="1"></div>
+              <div class="col-md-1"><input type="number" class="form-control" id="a-ordem" placeholder="Ordem" min="1" required></div>
+              <div class="col-md-12"><button class="btn btn-primary">Adicionar Aula</button></div>
+            </form>
+          </div>
+        </div>
+        <table class="table table-striped table-bordered">
+          <thead class="table-dark"><tr><th>ID</th><th>Módulo</th><th>Título</th><th>Tipo</th><th>Duração</th><th>Ordem</th><th>Ações</th></tr></thead>
+          <tbody id="tabela-aulas"></tbody>
+        </table>
+      </div>
+
+      <!-- MATRÍCULAS -->
+      <div class="tab-pane fade" id="tab-matriculas">
+        <div class="card mb-3">
+          <div class="card-header">Nova Matrícula</div>
+          <div class="card-body">
+            <form id="form-matricula" class="row g-2">
+              <div class="col-md-5"><select class="form-select" id="mt-usuario" required></select></div>
+              <div class="col-md-5"><select class="form-select" id="mt-curso" required></select></div>
+              <div class="col-md-2"><button class="btn btn-primary w-100">Matricular</button></div>
+            </form>
+          </div>
+        </div>
+        <table class="table table-striped table-bordered">
+          <thead class="table-dark"><tr><th>ID</th><th>Usuário</th><th>Curso</th><th>Data</th><th>Conclusão</th><th>Ações</th></tr></thead>
+          <tbody id="tabela-matriculas"></tbody>
+        </table>
+      </div>
+
+      <!-- PROGRESSO -->
+      <div class="tab-pane fade" id="tab-progresso">
+        <div class="card mb-3">
+          <div class="card-header">Marcar Aula como Concluída</div>
+          <div class="card-body">
+            <form id="form-progresso" class="row g-2">
+              <div class="col-md-5"><select class="form-select" id="p-usuario" required></select></div>
+              <div class="col-md-5"><select class="form-select" id="p-aula" required></select></div>
+              <div class="col-md-2"><button class="btn btn-success w-100">Concluir</button></div>
+            </form>
+          </div>
+        </div>
+        <table class="table table-striped table-bordered">
+          <thead class="table-dark"><tr><th>Usuário</th><th>Aula</th><th>Status</th><th>Conclusão</th><th>Ações</th></tr></thead>
+          <tbody id="tabela-progresso"></tbody>
+        </table>
+      </div>
+
+      <!-- AVALIAÇÕES -->
+      <div class="tab-pane fade" id="tab-avaliacoes">
+        <div class="card mb-3">
+          <div class="card-header">Avaliar Curso</div>
+          <div class="card-body">
+            <form id="form-avaliacao" class="row g-2">
+              <div class="col-md-4"><select class="form-select" id="av-usuario" required></select></div>
+              <div class="col-md-4"><select class="form-select" id="av-curso" required></select></div>
+              <div class="col-md-2"><input type="number" class="form-control" id="av-nota" placeholder="Nota 1-5" min="1" max="5" required></div>
+              <div class="col-md-12"><textarea class="form-control" id="av-comentario" placeholder="Comentário (opcional)"></textarea></div>
+              <div class="col-md-12"><button class="btn btn-primary">Enviar Avaliação</button></div>
+            </form>
+          </div>
+        </div>
+        <table class="table table-striped table-bordered">
+          <thead class="table-dark"><tr><th>ID</th><th>Usuário</th><th>Curso</th><th>Nota</th><th>Comentário</th><th>Data</th><th>Ações</th></tr></thead>
+          <tbody id="tabela-avaliacoes"></tbody>
+        </table>
+      </div>
+
+      <!-- TRILHAS -->
+      <div class="tab-pane fade" id="tab-trilhas">
+        <div class="card mb-3">
+          <div class="card-header">Cadastro de Trilha</div>
+          <div class="card-body">
+            <form id="form-trilha" class="row g-2">
+              <div class="col-md-3"><input class="form-control" id="t-titulo" placeholder="Título" required></div>
+              <div class="col-md-5"><input class="form-control" id="t-desc" placeholder="Descrição"></div>
+              <div class="col-md-2"><select class="form-select" id="t-categoria" required></select></div>
+              <div class="col-md-2"><button class="btn btn-primary w-100">Cadastrar</button></div>
+            </form>
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-header">Adicionar Curso à Trilha</div>
+          <div class="card-body">
+            <form id="form-trilha-curso" class="row g-2">
+              <div class="col-md-4"><select class="form-select" id="tc-trilha" required></select></div>
+              <div class="col-md-4"><select class="form-select" id="tc-curso" required></select></div>
+              <div class="col-md-2"><input type="number" class="form-control" id="tc-ordem" placeholder="Ordem" min="1" required></div>
+              <div class="col-md-2"><button class="btn btn-primary w-100">Adicionar</button></div>
+            </form>
+          </div>
+        </div>
+
+        <h5>Trilhas</h5>
+        <table class="table table-striped table-bordered">
+          <thead class="table-dark"><tr><th>ID</th><th>Título</th><th>Categoria</th><th>Cursos</th><th>Ações</th></tr></thead>
+          <tbody id="tabela-trilhas"></tbody>
+        </table>
+      </div>
+
+      <!-- CERTIFICADOS -->
+      <div class="tab-pane fade" id="tab-certificados">
+        <div class="card mb-3">
+          <div class="card-header">Emitir Certificado</div>
+          <div class="card-body">
+            <form id="form-certificado" class="row g-2">
+              <div class="col-md-5"><select class="form-select" id="ce-usuario" required></select></div>
+              <div class="col-md-5"><select class="form-select" id="ce-curso" required></select></div>
+              <div class="col-md-2"><button class="btn btn-success w-100">Emitir</button></div>
+            </form>
+          </div>
+        </div>
+        <div id="lista-certificados" class="row g-3"></div>
+      </div>
+
+      <!-- PLANOS -->
+      <div class="tab-pane fade" id="tab-planos">
+        <div class="card mb-3">
+          <div class="card-header">Cadastro de Plano</div>
+          <div class="card-body">
+            <form id="form-plano" class="row g-2">
+              <div class="col-md-3"><input class="form-control" id="pl-nome" placeholder="Nome" required></div>
+              <div class="col-md-4"><input class="form-control" id="pl-desc" placeholder="Descrição"></div>
+              <div class="col-md-2"><input type="number" step="0.01" class="form-control" id="pl-preco" placeholder="Preço" required></div>
+              <div class="col-md-2"><input type="number" class="form-control" id="pl-meses" placeholder="Meses" required min="1"></div>
+              <div class="col-md-1"><button class="btn btn-primary w-100">+</button></div>
+            </form>
+          </div>
+        </div>
+        <table class="table table-striped table-bordered">
+          <thead class="table-dark"><tr><th>ID</th><th>Nome</th><th>Descrição</th><th>Preço</th><th>Duração</th><th>Ações</th></tr></thead>
+          <tbody id="tabela-planos"></tbody>
+        </table>
+      </div>
+
+      <!-- CHECKOUT (Assinaturas + Pagamentos) -->
+      <div class="tab-pane fade" id="tab-checkout">
+        <div class="card mb-3">
+          <div class="card-header">Checkout - Assinatura + Pagamento</div>
+          <div class="card-body">
+            <form id="form-checkout" class="row g-2">
+              <div class="col-md-4"><select class="form-select" id="ck-usuario" required></select></div>
+              <div class="col-md-4"><select class="form-select" id="ck-plano" required></select></div>
+              <div class="col-md-4">
+                <select class="form-select" id="ck-metodo" required>
+                  <option value="">Método de Pagamento</option>
+                  <option>Cartão de Crédito</option>
+                  <option>Boleto</option>
+                  <option>Pix</option>
+                </select>
+              </div>
+              <div class="col-md-12"><button class="btn btn-success">Finalizar Compra</button></div>
+            </form>
+          </div>
+        </div>
+
+        <h5>Assinaturas</h5>
+        <table class="table table-striped table-bordered">
+          <thead class="table-dark"><tr><th>ID</th><th>Usuário</th><th>Plano</th><th>Início</th><th>Fim</th><th>Ações</th></tr></thead>
+          <tbody id="tabela-assinaturas"></tbody>
+        </table>
+
+        <h5>Pagamentos</h5>
+        <table class="table table-striped table-bordered">
+          <thead class="table-dark"><tr><th>ID</th><th>Assinatura</th><th>Valor</th><th>Data</th><th>Método</th><th>Transação</th><th>Ações</th></tr></thead>
+          <tbody id="tabela-pagamentos"></tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
